@@ -1,0 +1,13 @@
+{
+  "name": "readtime-estimator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Estimate reading time for Markdown files at a configurable words-per-minute rate.",
+  "author": "egay2",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --test --experimental-strip-types tests/"
+  }
+}
