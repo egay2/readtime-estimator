@@ -32,6 +32,19 @@ test('writes jsonl rows when asked', async () => {
   assert.equal(row.wpm, 220);
 });
 
+test('rejects a zero wpm value', async () => {
+  const { file } = await fixture('plain text');
+  const result = await runCli([file, '--wpm', '0']);
+  assert.equal(result.code, 2);
+  assert.match(result.output, /positive number/);
+});
+
+test('help exits cleanly', async () => {
+  const result = await runCli(['--help']);
+  assert.equal(result.code, 0);
+  assert.match(result.output, /usage:/);
+});
+
 test('missing file exits with code one', async () => {
   const result = await runCli(['/definitely/not/here.md']);
   assert.equal(result.code, 1);
